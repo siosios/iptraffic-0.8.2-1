@@ -225,20 +225,20 @@ sub updateiptrafficgraph {
 	chomp($client);
 
 	if (length($client) < 2) {$client = $ip;}
-	my $comment = sprintf("%-40s%-20s%-30s%-25s%-25s\\j", $Lang::tr{'caption'}, $Lang::tr{'maximal'}, $Lang::tr{'average'}, $Lang::tr{'minimal'}, $Lang::tr{'current'});
+	my $comment = sprintf("%-40s%-20s%-30s%-25s%-25s\\j", _('caption'), _('maximal'), _('average'), _('minimal'), _('current'));
 
 	RRDs::graph(
 		"$rrdimgdir/$ip-$period.png",
 		"--start", "-1$period",	"-aPNG", "-i", "-z",
 		"--alt-y-grid", "-w 807", "-h 171",
-		"-v ".$Lang::tr{'bytes per second'},
+		"-v "._('bytes per second'),
 		"--font", "TITLE:0:sans mono bold oblique",
 		"--pango-markup",
 		"--interlaced",
 		"--color", "SHADEA#FEFEFE",
 		"--color", "SHADEB#FEFEFE",
 		"--color", "BACK#FEFEFE",
-		"-t $client $Lang::tr{'graph per'} $Lang::tr{$period}",
+		"-t $client _('graph per') $Lang::tr{$period}",
 		"DEF:incoming=$rrddir/$ip.rrd:incoming:AVERAGE",
 		"DEF:outgoing=$rrddir/$ip.rrd:outgoing:AVERAGE",
 		"CDEF:incomingbits=incoming,8,*",
@@ -246,12 +246,12 @@ sub updateiptrafficgraph {
 		"CDEF:outgoingnegbits=outgoing,-8,*",
 		"HRULE:0#000000",
 		"COMMENT:$comment",
-		"AREA:incomingbits#00FF00:".sprintf("%-20s",$Lang::tr{'incoming traffic in bytes per second'}),
+		"AREA:incomingbits#00FF00:".sprintf("%-20s",_('incoming traffic in bytes per second')),
 		"GPRINT:incomingbits:MAX:%8.1lf %sBps",
 		"GPRINT:incomingbits:AVERAGE:%8.1lf %sBps",
 		"GPRINT:incomingbits:MIN:%8.1lf %sBps",
 		"GPRINT:incomingbits:LAST:%8.1lf %sBps\\j",
-		"AREA:outgoingnegbits#FF0000:".sprintf("%-20s",$Lang::tr{'outgoing traffic in bytes per second'}),
+		"AREA:outgoingnegbits#FF0000:".sprintf("%-20s",_('outgoing traffic in bytes per second')),
 		"GPRINT:outgoingbits:MAX:%8.1lf %sBps",
 		"GPRINT:outgoingbits:AVERAGE:%8.1lf %sBps",
 		"GPRINT:outgoingbits:MIN:%8.1lf %sBps",

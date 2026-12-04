@@ -109,7 +109,7 @@ if ($contents) {
 }
 
 &Header::showhttpheaders();
-&Header::openpage($Lang::tr{'IPTraffic_title'}, 1, '');
+&Header::openpage(_('IPTraffic_title'), 1, '');
 &Header::openbigbox('100%', 'left');
 
 #########################################################
@@ -188,27 +188,27 @@ sub disp_singleclient {
 	my $host = length($tmpHost) > 1 ? $tmpHost : $client ;
 	my $back = "<a href='$ENV{'SCRIPT_NAME'}'>";
 
-	&Header::openbox('100%', 'center', "$Lang::tr{'IPTraffic_graphs_stat'}");
+	&Header::openbox('100%', 'center', "_('IPTraffic_graphs_stat')");
 	print "
-	$back<img src='$imgsys/back.png' alt='$Lang::tr{'back'}' title='$Lang::tr{'back'}' /></a>
+	$back<img src='$imgsys/back.png' alt='_('back')' title='_('back')' /></a>
 	<hr />";
 
 	if (-e "$rrdimgdir/$client-day.png") {
 		print "
-	<img src='$graphdir/$client-hour.png' border='0' alt='$host-$Lang::tr{'hour'}' />
-	<img src='$graphdir/$client-day.png' border='0' alt='$host-$Lang::tr{'day'}' />
-	<img src='$graphdir/$client-week.png' border='0' alt='$host-$Lang::tr{'week'}' />
-	<img src='$graphdir/$client-month.png' border='0' alt='$host-$Lang::tr{'month'}' />
-	<img src='$graphdir/$client-year.png' border='0' alt='$host-$Lang::tr{'year'}' />
+	<img src='$graphdir/$client-hour.png' border='0' alt='$host-_('hour')' />
+	<img src='$graphdir/$client-day.png' border='0' alt='$host-_('day')' />
+	<img src='$graphdir/$client-week.png' border='0' alt='$host-_('week')' />
+	<img src='$graphdir/$client-month.png' border='0' alt='$host-_('month')' />
+	<img src='$graphdir/$client-year.png' border='0' alt='$host-_('year')' />
 	<hr />
-	$back<img src='$imgsys/back.png' alt='$Lang::tr{'back'}' title='$Lang::tr{'back'}' /></a>
+	$back<img src='$imgsys/back.png' alt='_('back')' title='_('back')' /></a>
 ";
 	}
 	else {
 		print "
 <div width='100%' align='center'>
-	<br>$rrdimgdir/$client-day.png $Lang::tr{'IPTraffic_not_found'}<br /><br />
-	<b>$Lang::tr{'no information available'}</b><br />
+	<br>$rrdimgdir/$client-day.png _('IPTraffic_not_found')<br /><br />
+	<b>_('no information available')</b><br />
 </div>";
 	}
 	&Header::closebox();
@@ -364,7 +364,7 @@ sub disp_clientlist {
 	}
 
 
-	&Header::openbox('100%', 'left', "$Lang::tr{'IPTraffic_clientlist'}:");
+	&Header::openbox('100%', 'left', "_('IPTraffic_clientlist'):");
 	print" 
 <style>
 .table1colour {background-color: #d6d6d6;}
@@ -374,22 +374,22 @@ tr.table1colour:hover, tr.table2colour:hover { background: #a9a9a9; color: #fefe
 <table width='100%'>
 	<tr bgcolor='#C0C0C0' style='heigt: 20px'>
 		<td rowspan='2' width='30em' align='center'><b>#</b></td>
-		<td rowspan='2' align='center'><b>$Lang::tr{'network'}</b></td>
-		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$ipsort'>$Lang::tr{'ip address'}</a>".($sortarrowip eq '&nbsp;' ? '' : $sortarrowip)."</b></td>
-		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$hnsort'>$Lang::tr{'hostname'}</a>".($sortarrowhn eq '&nbsp;' ? '' : $sortarrowhn)."</b></td>
-		<td colspan='4' align='center'><b>$Lang::tr{'IPTraffic_load'}</b></td>
-		<td colspan='4' align='center'><b>$Lang::tr{'IPTraffic_send'}</b></td>
-		<td rowspan='2' colspan='3' align='center'><b>$Lang::tr{'action'}</b></td>
+		<td rowspan='2' align='center'><b>_('network')</b></td>
+		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$ipsort'>_('ip address')</a>".($sortarrowip eq '&nbsp;' ? '' : $sortarrowip)."</b></td>
+		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$hnsort'>_('hostname')</a>".($sortarrowhn eq '&nbsp;' ? '' : $sortarrowhn)."</b></td>
+		<td colspan='4' align='center'><b>_('IPTraffic_load')</b></td>
+		<td colspan='4' align='center'><b>_('IPTraffic_send')</b></td>
+		<td rowspan='2' colspan='3' align='center'><b>_('action')</b></td>
 	</tr>
 	<tr bgcolor='#C0C0C0'>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insort'>$Lang::tr{'IPTraffic_sum'}</a>".($sortarrowin eq '&nbsp;' ? '' : $sortarrowin)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortM'>$Lang::tr{'IPTraffic_month'}</a>".($sortarrowinM eq '&nbsp;' ? '' : $sortarrowinM)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortW'>$Lang::tr{'IPTraffic_week'}</a>".($sortarrowinW eq '&nbsp;' ? '' : $sortarrowinW)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortD'>$Lang::tr{'IPTraffic_today'}</a>".($sortarrowinD eq '&nbsp;' ? '' : $sortarrowinD)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousort'>$Lang::tr{'IPTraffic_sum'}</a>".($sortarrowou eq '&nbsp;' ? '' : $sortarrowou)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortM'>$Lang::tr{'IPTraffic_month'}</a>".($sortarrowouM eq '&nbsp;' ? '' : $sortarrowouM)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortW'>$Lang::tr{'IPTraffic_week'}</a>".($sortarrowouW eq '&nbsp;' ? '' : $sortarrowouW)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortD'>$Lang::tr{'IPTraffic_today'}</a>".($sortarrowouD eq '&nbsp;' ? '' : $sortarrowouD)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insort'>_('IPTraffic_sum')</a>".($sortarrowin eq '&nbsp;' ? '' : $sortarrowin)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortM'>_('IPTraffic_month')</a>".($sortarrowinM eq '&nbsp;' ? '' : $sortarrowinM)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortW'>_('IPTraffic_week')</a>".($sortarrowinW eq '&nbsp;' ? '' : $sortarrowinW)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortD'>_('IPTraffic_today')</a>".($sortarrowinD eq '&nbsp;' ? '' : $sortarrowinD)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousort'>_('IPTraffic_sum')</a>".($sortarrowou eq '&nbsp;' ? '' : $sortarrowou)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortM'>_('IPTraffic_month')</a>".($sortarrowouM eq '&nbsp;' ? '' : $sortarrowouM)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortW'>_('IPTraffic_week')</a>".($sortarrowouW eq '&nbsp;' ? '' : $sortarrowouW)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortD'>_('IPTraffic_today')</a>".($sortarrowouD eq '&nbsp;' ? '' : $sortarrowouD)."</td>
 	</tr>";
 	
 		foreach my $ip (@sorted_ip) {
@@ -437,14 +437,14 @@ tr.table1colour:hover, tr.table2colour:hover { background: #a9a9a9; color: #fefe
 			<form method='post' name='graph".$count."' action='$ENV{'SCRIPT_NAME'}'>
 				<input type='hidden' name='ACTION' value='GRAPH' />
 				<input type='hidden' name='PARAM' value='$ip' />
-				<input type='image' name='$hostname' src='$imgstatic/graph.png' alt='$Lang::tr{'IPTraffic_graphs'}' title='$Lang::tr{'IPTraffic_graphs'}' />
+				<input type='image' name='$hostname' src='$imgstatic/graph.png' alt='_('IPTraffic_graphs')' title='_('IPTraffic_graphs')' />
 			</form>
 		</td>
 		<td align='center' width='5%'>
 			<form method='post' name='delete".$count."' action='$ENV{'SCRIPT_NAME'}'>
 				<input type='hidden' name='ACTION' value='del' />
 				<input type='hidden' name='PARAM' value='$ip' />
-				<input type='image' name='$hostname' src='$imgsys/delete.gif' alt='$Lang::tr{'remove'}' title='$Lang::tr{'remove'}' onclick=\"return confirm('$Lang::tr{'IPTraffic_delete_item'}')\"/>
+				<input type='image' name='$hostname' src='$imgsys/delete.gif' alt='_('remove')' title='_('remove')' onclick=\"return confirm('_('IPTraffic_delete_item')')\"/>
 			</form>
 		</td>
 	</tr>
@@ -452,7 +452,7 @@ tr.table1colour:hover, tr.table2colour:hover { background: #a9a9a9; color: #fefe
 		}
 		print "
 	<tr bgcolor='#C0C0C0'>
-		<td align='right' colspan='4' style='height: 2em'>$Lang::tr{'IPTraffic_sum'}</td>
+		<td align='right' colspan='4' style='height: 2em'>_('IPTraffic_sum')</td>
 		<td align='center'>".calcTraffic($sum_incoming_all)."</td>
 		<td align='center'>".calcTraffic($sum_incoming_month)."</td>
 		<td align='center'>".calcTraffic($sum_incoming_week)."</td>
@@ -481,20 +481,20 @@ sub disp_arp {
 		}
 	}
 
-	&Header::openbox('100%', 'left', "$Lang::tr{'IPTraffic_add'}:");
+	&Header::openbox('100%', 'left', "_('IPTraffic_add'):");
 	print"
 <style>	.shownone { display: none; } </style>
 <div>
-<span style='float: left; background-color: #D6D6D6; padding: 0.8em;'><b>$Lang::tr{'IPTraffic_arp_table_entries'}</b></span>
-<span style='float: right;'><button id='shownone'>$Lang::tr{'IPTraffic_view_table'}</button></span>
+<span style='float: left; background-color: #D6D6D6; padding: 0.8em;'><b>_('IPTraffic_arp_table_entries')</b></span>
+<span style='float: right;'><button id='shownone'>_('IPTraffic_view_table')</button></span>
 </div>
 <div style='margin-top: 5em'>
 <table width='100%' class='shownone' style='display: none;'>
 <tr style='background: #C0C0C0;'>
-	<td width='15%' align='center' height='20'><b>$Lang::tr{'network'}</b></td>
-	<td width='20%' align='center' height='20'><b>$Lang::tr{'ip address'}</b></td>
-	<td width='65%' align='center' height='20'><b>$Lang::tr{'hostname'}</b></td>
-	<td width='5%' align='center' height='20'><b>$Lang::tr{'action'}</b></td>
+	<td width='15%' align='center' height='20'><b>_('network')</b></td>
+	<td width='20%' align='center' height='20'><b>_('ip address')</b></td>
+	<td width='65%' align='center' height='20'><b>_('hostname')</b></td>
+	<td width='5%' align='center' height='20'><b>_('action')</b></td>
 </tr>
 ";
 	foreach my $key (sort keys %arpcache) {
@@ -512,7 +512,7 @@ sub disp_arp {
 		<td align='center'>";
 		if (grep /^$key$/, @clientlist){
 			print "
-			<img src='$imgstatic/addfaint.gif' alt='$Lang::tr{'IPTraffic_no_add'}' title='$Lang::tr{'IPTraffic_no_add'}' />";
+			<img src='$imgstatic/addfaint.gif' alt='_('IPTraffic_no_add')' title='_('IPTraffic_no_add')' />";
 		}
 		else {
 			print "
@@ -520,7 +520,7 @@ sub disp_arp {
 			<input type='hidden' name='ACTION' value='add' />
 			<input type='hidden' name='PARAM' value='$key' />
 			<input type='hidden' name='CLIENTNAME' value='$line[1]' />
-			<input type='image' name='$netname' src='$imgstatic/add$netname.gif' alt='$Lang::tr{'IPTraffic_add'}' title='$Lang::tr{'IPTraffic_add'}' />
+			<input type='image' name='$netname' src='$imgstatic/add$netname.gif' alt='_('IPTraffic_add')' title='_('IPTraffic_add')' />
 			</form>";
 		}
 		print "
@@ -537,11 +537,11 @@ document.querySelector(\"#shownone\").onclick = function () {
 	if (shownone === false ) {
 		document.querySelectorAll(\".shownone\")[0].style=\"display: block\";
 		shownone = true;
-		this.innerHTML = \"$Lang::tr{'IPTraffic_hide_table'}\";
+		this.innerHTML = \"_('IPTraffic_hide_table')\";
 	} else {
 		document.querySelectorAll(\".shownone\")[0].style=\"display: none\";
 		shownone = false;
-		this.innerHTML = \"$Lang::tr{'IPTraffic_view_table'}\";
+		this.innerHTML = \"_('IPTraffic_view_table')\";
 	}
 }
 </script>
