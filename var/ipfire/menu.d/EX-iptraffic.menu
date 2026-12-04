@@ -1,0 +1,6 @@
+	$substatus->{'70.iptraffic'} = {
+				'caption' => $Lang::tr{'IPTraffic_title'},
+				'uri' => '/cgi-bin/iptraffic.cgi',
+				'title' => $Lang::tr{'IPTraffic_title'},
+				'enabled' => 1,
+	};
