@@ -188,27 +188,27 @@ sub disp_singleclient {
 	my $host = length($tmpHost) > 1 ? $tmpHost : $client ;
 	my $back = "<a href='$ENV{'SCRIPT_NAME'}'>";
 
-	&Header::openbox('100%', 'center', "_('IPTraffic_graphs_stat')");
+	&Header::openbox('100%', 'center', _('IPTraffic_graphs_stat'));
 	print "
-	$back<img src='$imgsys/back.png' alt='_('back')' title='_('back')' /></a>
+	$back<img src='$imgsys/back.png' alt='" . _('back') . "' title='" . _('back') . "' /></a>
 	<hr />";
 
 	if (-e "$rrdimgdir/$client-day.png") {
 		print "
-	<img src='$graphdir/$client-hour.png' border='0' alt='$host-_('hour')' />
-	<img src='$graphdir/$client-day.png' border='0' alt='$host-_('day')' />
-	<img src='$graphdir/$client-week.png' border='0' alt='$host-_('week')' />
-	<img src='$graphdir/$client-month.png' border='0' alt='$host-_('month')' />
-	<img src='$graphdir/$client-year.png' border='0' alt='$host-_('year')' />
+	<img src='$graphdir/$client-hour.png' border='0' alt='$host-" . _('hour') . "' />
+	<img src='$graphdir/$client-day.png' border='0' alt='$host-" . _('day') . "' />
+	<img src='$graphdir/$client-week.png' border='0' alt='$host-" . _('week') . "' />
+	<img src='$graphdir/$client-month.png' border='0' alt='$host-" . _('month') . "' />
+	<img src='$graphdir/$client-year.png' border='0' alt='$host-" . _('year') . "' />
 	<hr />
-	$back<img src='$imgsys/back.png' alt='_('back')' title='_('back')' /></a>
+	$back<img src='$imgsys/back.png' alt='" . _('back') . "' title='" . _('back') . "' /></a>
 ";
 	}
 	else {
 		print "
 <div width='100%' align='center'>
-	<br>$rrdimgdir/$client-day.png _('IPTraffic_not_found')<br /><br />
-	<b>_('no information available')</b><br />
+	<br>$rrdimgdir/$client-day.png " . _('IPTraffic_not_found') . "<br /><br />
+	<b>" . _('no information available') . "</b><br />
 </div>";
 	}
 	&Header::closebox();
@@ -364,34 +364,33 @@ sub disp_clientlist {
 	}
 
 
-	&Header::openbox('100%', 'left', "_('IPTraffic_clientlist'):");
-	print" 
+	&Header::openbox('100%', 'left', _('IPTraffic_clientlist') . ':');
+	print "
 <style>
 .table1colour {background-color: #d6d6d6;}
 .table2colour {background-color: #f0f0f0;}
 tr.table1colour:hover, tr.table2colour:hover { background: #a9a9a9; color: #fefefe;}
 </style>
 <table width='100%'>
-	<tr bgcolor='#C0C0C0' style='heigt: 20px'>
+	<tr bgcolor='#C0C0C0' style='height: 20px'>
 		<td rowspan='2' width='30em' align='center'><b>#</b></td>
-		<td rowspan='2' align='center'><b>_('network')</b></td>
-		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$ipsort'>_('ip address')</a>".($sortarrowip eq '&nbsp;' ? '' : $sortarrowip)."</b></td>
-		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$hnsort'>_('hostname')</a>".($sortarrowhn eq '&nbsp;' ? '' : $sortarrowhn)."</b></td>
-		<td colspan='4' align='center'><b>_('IPTraffic_load')</b></td>
-		<td colspan='4' align='center'><b>_('IPTraffic_send')</b></td>
-		<td rowspan='2' colspan='3' align='center'><b>_('action')</b></td>
+		<td rowspan='2' align='center'><b>" . _('network') . "</b></td>
+		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$ipsort'>" . _('ip address') . "</a>".($sortarrowip eq '&nbsp;' ? '' : $sortarrowip)."</b></td>
+		<td rowspan='2' width='110em' align='center'><b><a href='$ENV{'SCRIPT_NAME'}?SORT=$hnsort'>" . _('hostname') . "</a>".($sortarrowhn eq '&nbsp;' ? '' : $sortarrowhn)."</b></td>
+		<td colspan='4' align='center'><b>" . _('IPTraffic_load') . "</b></td>
+		<td colspan='4' align='center'><b>" . _('IPTraffic_send') . "</b></td>
+		<td rowspan='2' colspan='3' align='center'><b>" . _('action') . "</b></td>
 	</tr>
 	<tr bgcolor='#C0C0C0'>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insort'>_('IPTraffic_sum')</a>".($sortarrowin eq '&nbsp;' ? '' : $sortarrowin)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortM'>_('IPTraffic_month')</a>".($sortarrowinM eq '&nbsp;' ? '' : $sortarrowinM)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortW'>_('IPTraffic_week')</a>".($sortarrowinW eq '&nbsp;' ? '' : $sortarrowinW)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortD'>_('IPTraffic_today')</a>".($sortarrowinD eq '&nbsp;' ? '' : $sortarrowinD)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousort'>_('IPTraffic_sum')</a>".($sortarrowou eq '&nbsp;' ? '' : $sortarrowou)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortM'>_('IPTraffic_month')</a>".($sortarrowouM eq '&nbsp;' ? '' : $sortarrowouM)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortW'>_('IPTraffic_week')</a>".($sortarrowouW eq '&nbsp;' ? '' : $sortarrowouW)."</td>
-		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortD'>_('IPTraffic_today')</a>".($sortarrowouD eq '&nbsp;' ? '' : $sortarrowouD)."</td>
-	</tr>";
-	
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insort'>" . _('IPTraffic_sum') . "</a>".($sortarrowin eq '&nbsp;' ? '' : $sortarrowin)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortM'>" . _('IPTraffic_month') . "</a>".($sortarrowinM eq '&nbsp;' ? '' : $sortarrowinM)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortW'>" . _('IPTraffic_week') . "</a>".($sortarrowinW eq '&nbsp;' ? '' : $sortarrowinW)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$insortD'>" . _('IPTraffic_today') . "</a>".($sortarrowinD eq '&nbsp;' ? '' : $sortarrowinD)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousort'>" . _('IPTraffic_sum') . "</a>".($sortarrowou eq '&nbsp;' ? '' : $sortarrowou)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortM'>" . _('IPTraffic_month') . "</a>".($sortarrowouM eq '&nbsp;' ? '' : $sortarrowouM)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortW'>" . _('IPTraffic_week') . "</a>".($sortarrowouW eq '&nbsp;' ? '' : $sortarrowouW)."</td>
+		<td align='center' style='width: 6em'><a href='$ENV{'SCRIPT_NAME'}?SORT=$ousortD'>" . _('IPTraffic_today') . "</a>".($sortarrowouD eq '&nbsp;' ? '' : $sortarrowouD)."</td>
+	</tr>";	
 		foreach my $ip (@sorted_ip) {
 			next if (!defined ($ip) || $ip eq '0.0.0.0');
 			if (defined($traffic{$ip}{'limit'})) { 
